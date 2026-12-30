@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,6 +30,8 @@
             line-height: 1.6;
             min-height: 100vh;
             overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
             background-image: 
                 radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.15) 0%, transparent 40%),
                 radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.15) 0%, transparent 40%);
@@ -110,8 +113,10 @@
 
         main {
             max-width: 900px;
+            width: 100%;
             margin: 0 auto;
             padding: 3.5rem 1.5rem;
+            flex: 1;
         }
 
         .hero {
@@ -198,12 +203,49 @@
         }
 
         footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(8, 8, 15, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 6%;
             margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand strong {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem 1.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        .footer-links a.highlight {
+            color: var(--neon-pink);
+            font-weight: 600;
         }
     </style>
 </head>
@@ -240,7 +282,17 @@
     </main>
 
     <footer>
-        &copy; 2026 Miami Roleplay &bull; Owner: Fooldudly
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>MIAMI ROLEPLAY</strong> &bull; Owner: Fooldudly &bull; &copy; 2026
+            </div>
+            <div class="footer-links">
+                <a href="index.html" class="highlight">Home</a>
+                <a href="roles.html">Roles</a>
+                <a href="events.html">Events</a>
+                <a href="copyright.html">Copyright Intent</a>
+            </div>
+        </div>
     </footer>
 
 </body>
