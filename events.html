@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | Miami Roleplay</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-dark: #0a0a12;
+            --card-bg: #131320;
+            --neon-pink: #ff2a85;
+            --neon-cyan: #00f0ff;
+            --text-main: #f0f2f5;
+            --text-muted: #9aa0a6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.15) 0%, transparent 40%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 18, 0.85);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            height: 46px;
+            width: auto;
+            border-radius: 8px;
+            background: #ffffff;
+            padding: 4px 10px;
+            object-fit: contain;
+        }
+
+        .nav-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(0, 240, 255, 0.08);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--neon-pink), #c41d67);
+            border-color: var(--neon-pink);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.35);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .role-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--neon-pink);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.25rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            margin-bottom: 1.75rem;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2rem;
+            right: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-cyan), transparent);
+        }
+
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.15rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .event-item {
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .event-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+        }
+
+        .suggest-box {
+            text-align: center;
+            background: rgba(255, 42, 133, 0.08);
+            border: 1px solid rgba(255, 42, 133, 0.3);
+            border-radius: 14px;
+            padding: 1.25rem;
+            color: var(--text-main);
+            font-size: 1.02rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-left">
+            <img src="IMG_1391.png" alt="Miami Roleplay Logo" class="nav-logo">
+            <div class="nav-badge">Brookhaven RP</div>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="roles.html" class="nav-btn">Roles</a>
+            <a href="events.html" class="nav-btn active">Events</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="role-tag">Miami Roleplay</div>
+            <h1>Events</h1>
+            <p class="subtitle">Here are the events we host in Miami Roleplay!</p>
+        </section>
+
+        <section class="card">
+            <h2>Server Events</h2>
+            <div class="events-grid">
+                <div class="event-item">
+                    <h3>Band concert</h3>
+                </div>
+                <div class="event-item">
+                    <h3>Mayor Speech</h3>
+                </div>
+                <div class="event-item">
+                    <h3>Mafia Raid</h3>
+                </div>
+            </div>
+            <div class="suggest-box">
+                You can suggest events to the host!
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Miami Roleplay &bull; Owner: Fooldudly
+    </footer>
+
+</body>
+</html>
