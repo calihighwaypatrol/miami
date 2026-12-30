@@ -34,78 +34,108 @@
                 radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.15) 0%, transparent 40%);
         }
 
-        /* Navigation */
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 8%;
+            padding: 1rem 6%;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 100;
+            background: rgba(10, 10, 18, 0.85);
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        .logo {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            height: 46px;
+            width: auto;
+            border-radius: 8px;
+            background: #ffffff;
+            padding: 4px 10px;
+            object-fit: contain;
         }
 
         .nav-badge {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: var(--neon-cyan);
             border: 1px solid var(--neon-cyan);
-            padding: 0.35rem 0.85rem;
+            padding: 0.3rem 0.75rem;
             border-radius: 999px;
             background: rgba(0, 240, 255, 0.08);
         }
 
-        /* Main Container */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--neon-pink), #c41d67);
+            border-color: var(--neon-pink);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.35);
+        }
+
         main {
             max-width: 900px;
             margin: 0 auto;
-            padding: 4rem 1.5rem;
+            padding: 3.5rem 1.5rem;
         }
 
-        /* Hero / Owner Front Page */
         .hero {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 3rem;
         }
 
-        .avatar-placeholder {
-            width: 140px;
-            height: 140px;
+        .avatar-wrapper {
+            width: 150px;
+            height: 150px;
             margin: 0 auto 1.5rem;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
             padding: 4px;
-            box-shadow: 0 0 30px rgba(255, 42, 133, 0.3);
+            box-shadow: 0 0 30px rgba(255, 42, 133, 0.35);
         }
 
-        .avatar-inner {
+        .avatar-wrapper img {
             width: 100%;
             height: 100%;
             border-radius: 50%;
+            object-fit: cover;
+            display: block;
             background: var(--card-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .avatar-inner svg {
-            width: 68px;
-            height: 68px;
-            fill: var(--text-main);
         }
 
         .role-tag {
@@ -120,7 +150,7 @@
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-size: clamp(2rem, 5vw, 3.2rem);
             font-weight: 800;
             margin-bottom: 0.75rem;
             letter-spacing: 1px;
@@ -128,22 +158,22 @@
 
         .subtitle {
             color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 550px;
+            font-size: 1.05rem;
+            max-width: 600px;
             margin: 0 auto;
         }
 
-        /* Bio Card */
-        .bio-card {
+        .card {
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 20px;
-            padding: 2.5rem;
+            padding: 2.25rem;
             position: relative;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            margin-bottom: 1.75rem;
         }
 
-        .bio-card::before {
+        .card::before {
             content: '';
             position: absolute;
             top: 0;
@@ -153,74 +183,64 @@
             background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-cyan), transparent);
         }
 
-        .bio-card h2 {
+        .card h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             letter-spacing: 1.5px;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
             color: var(--neon-cyan);
             text-transform: uppercase;
         }
 
-        .bio-card p {
+        .card p {
             color: #d6d9e0;
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
+            font-size: 1.02rem;
         }
 
-        .bio-card p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Footer */
         footer {
             text-align: center;
             padding: 2rem;
             color: var(--text-muted);
             font-size: 0.85rem;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 3rem;
+            margin-top: 2rem;
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">Miami Roleplay</div>
-        <div class="nav-badge">Brookhaven RP</div>
+        <a href="index.html" class="nav-left">
+            <img src="IMG_1391.png" alt="Miami Roleplay Logo" class="nav-logo">
+            <div class="nav-badge">Brookhaven RP</div>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-btn active">Home</a>
+            <a href="roles.html" class="nav-btn">Roles</a>
+            <a href="events.html" class="nav-btn">Events</a>
+        </div>
     </nav>
 
     <main>
-        <!-- Owner Front Page Section -->
         <section class="hero">
-            <div class="avatar-placeholder">
-                <div class="avatar-inner">
-                    <!-- Stylized icon (no real-life image) -->
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
-                    </svg>
-                </div>
+            <div class="avatar-wrapper">
+                <img src="IMG_0628.jpeg" alt="Fooldudly Profile Picture">
             </div>
             <div class="role-tag">Founder &amp; Owner</div>
-            <h1>[Your Name Here]</h1>
+            <h1>Fooldudly</h1>
             <p class="subtitle">Welcome to the official site for Miami Roleplay on Roblox Brookhaven.</p>
         </section>
 
-        <!-- Bio Section -->
-        <section class="bio-card">
+        <section class="card">
             <h2>About Me</h2>
             <p>
-                [Write your bio here. Talk about who you are, why you started Miami Roleplay, 
-                what makes your Brookhaven server unique, or what kind of roleplay players can expect.]
-            </p>
-            <p>
-                [Optional second paragraph for your Roblox username, Discord handle, or server goals.]
+                Hello! I’m Fooldudly, and I made Miami Roleplay, I love the state of Florida, and I loved beaches, so I figured Miami would be a great city to Roleplay in! We have a whole stadium in Miami Roleplay! So you should come join our roleplays and have even more fun with us!
             </p>
         </section>
     </main>
 
     <footer>
-        &copy; 2026 Miami Roleplay &bull; Hosted on GitHub Pages
+        &copy; 2026 Miami Roleplay &bull; Owner: Fooldudly
     </footer>
 
 </body>
