@@ -1,26 +1,23 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miami Roleplay | Brookhaven RP</title>
+    <title>The Afflicted RP | Brookhaven RP</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
 
         :root {
-            --bg-dark: #0a0a12;
-            --card-bg: #131320;
-            --neon-pink: #ff2a85;
-            --neon-cyan: #00f0ff;
-            --text-main: #f0f2f5;
-            --text-muted: #9aa0a6;
+            --bg-dark: #090b0a;
+            --card-bg: #131715;
+            --blood-red: #ff2e3b;
+            --toxic-green: #49ff6a;
+            --text-main: #eef2ef;
+            --text-muted: #9aa39d;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: var(--bg-dark);
@@ -31,9 +28,9 @@
             overflow-x: hidden;
             display: flex;
             flex-direction: column;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.15) 0%, transparent 40%);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 46, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(73, 255, 106, 0.12) 0%, transparent 42%);
         }
 
         nav {
@@ -46,7 +43,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(10, 10, 18, 0.85);
+            background: rgba(9, 11, 10, 0.88);
             flex-wrap: wrap;
             gap: 1rem;
         }
@@ -58,24 +55,30 @@
             text-decoration: none;
         }
 
-        .nav-logo {
-            height: 46px;
-            width: auto;
+        .nav-logo-placeholder {
+            height: 44px;
+            padding: 0 0.9rem;
             border-radius: 8px;
-            background: #ffffff;
-            padding: 4px 10px;
-            object-fit: contain;
+            border: 1px dashed rgba(73, 255, 106, 0.45);
+            background: rgba(73, 255, 106, 0.06);
+            color: var(--toxic-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
         }
 
         .nav-badge {
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: var(--neon-cyan);
-            border: 1px solid var(--neon-cyan);
+            color: var(--toxic-green);
+            border: 1px solid var(--toxic-green);
             padding: 0.3rem 0.75rem;
             border-radius: 999px;
-            background: rgba(0, 240, 255, 0.08);
+            background: rgba(73, 255, 106, 0.08);
         }
 
         .nav-menu {
@@ -100,15 +103,15 @@
         }
 
         .nav-btn:hover {
-            border-color: var(--neon-cyan);
-            color: var(--neon-cyan);
+            border-color: var(--toxic-green);
+            color: var(--toxic-green);
         }
 
         .nav-btn.active {
-            background: linear-gradient(90deg, var(--neon-pink), #c41d67);
-            border-color: var(--neon-pink);
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            border-color: var(--blood-red);
             color: #ffffff;
-            box-shadow: 0 0 15px rgba(255, 42, 133, 0.35);
+            box-shadow: 0 0 15px rgba(255, 46, 59, 0.35);
         }
 
         main {
@@ -129,9 +132,9 @@
             height: 150px;
             margin: 0 auto 1.5rem;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+            background: linear-gradient(135deg, var(--blood-red), var(--toxic-green));
             padding: 4px;
-            box-shadow: 0 0 30px rgba(255, 42, 133, 0.35);
+            box-shadow: 0 0 30px rgba(255, 46, 59, 0.3);
         }
 
         .avatar-wrapper img {
@@ -148,7 +151,7 @@
             font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
             letter-spacing: 2px;
-            color: var(--neon-pink);
+            color: var(--blood-red);
             text-transform: uppercase;
             margin-bottom: 0.5rem;
         }
@@ -174,7 +177,7 @@
             border-radius: 20px;
             padding: 2.25rem;
             position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
             margin-bottom: 1.75rem;
         }
 
@@ -185,7 +188,7 @@
             left: 2rem;
             right: 2rem;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-cyan), transparent);
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--toxic-green), transparent);
         }
 
         .card h2 {
@@ -193,17 +196,17 @@
             font-size: 1.25rem;
             letter-spacing: 1.5px;
             margin-bottom: 1.15rem;
-            color: var(--neon-cyan);
+            color: var(--toxic-green);
             text-transform: uppercase;
         }
 
         .card p {
-            color: #d6d9e0;
+            color: #d5dcd7;
             font-size: 1.02rem;
         }
 
         footer {
-            background: rgba(8, 8, 15, 0.9);
+            background: rgba(6, 8, 7, 0.94);
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding: 2.25rem 6%;
             margin-top: 2rem;
@@ -240,11 +243,11 @@
         }
 
         .footer-links a:hover {
-            color: var(--neon-cyan);
+            color: var(--toxic-green);
         }
 
         .footer-links a.highlight {
-            color: var(--neon-pink);
+            color: var(--blood-red);
             font-weight: 600;
         }
     </style>
@@ -253,39 +256,38 @@
 
     <nav>
         <a href="index.html" class="nav-left">
-            <img src="IMG_1391.png" alt="Miami Roleplay Logo" class="nav-logo">
-            <div class="nav-badge">Brookhaven RP</div>
+            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <div class="nav-badge">The Afflicted RP</div>
         </a>
         <div class="nav-menu">
             <a href="index.html" class="nav-btn active">Home</a>
             <a href="roles.html" class="nav-btn">Roles</a>
             <a href="events.html" class="nav-btn">Events</a>
             <a href="locations.html" class="nav-btn">Locations</a>
+            <a href="copyright.html" class="nav-btn">Copyright</a>
         </div>
     </nav>
 
     <main>
         <section class="hero">
             <div class="avatar-wrapper">
-                <img src="IMG_0628.jpeg" alt="Fooldudly Profile Picture">
+                <img src="IMG_0628.jpeg" alt="Lil_CubensisSG Profile Picture">
             </div>
             <div class="role-tag">Founder &amp; Owner</div>
-            <h1>Fooldudly</h1>
-            <p class="subtitle">Welcome to the official site for Miami Roleplay on Roblox Brookhaven.</p>
+            <h1>Lil_CubensisSG</h1>
+            <p class="subtitle">Welcome to The Afflicted RP hub on Roblox Brookhaven.</p>
         </section>
 
         <section class="card">
             <h2>About Me</h2>
-            <p>
-                Hello! I’m Fooldudly, and I made Miami Roleplay, I love the state of Florida, and I loved beaches, so I figured Miami would be a great city to Roleplay in! We have a whole stadium in Miami Roleplay! So you should come join our roleplays and have even more fun with us!
-            </p>
+            <p>Bio coming soon — Lil_CubensisSG hasn't written a bio yet.</p>
         </section>
     </main>
 
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <strong>MIAMI ROLEPLAY</strong> &bull; Owner: Fooldudly &bull; &copy; 2026
+                <strong>THE AFFLICTED RP</strong> &bull; Owner: Lil_CubensisSG &bull; &copy; 2026
             </div>
             <div class="footer-links">
                 <a href="index.html" class="highlight">Home</a>
