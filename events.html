@@ -1,26 +1,23 @@
+<!-- events.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events | Miami Roleplay</title>
+    <title>Events | The Afflicted RP</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
 
         :root {
-            --bg-dark: #0a0a12;
-            --card-bg: #131320;
-            --neon-pink: #ff2a85;
-            --neon-cyan: #00f0ff;
-            --text-main: #f0f2f5;
-            --text-muted: #9aa0a6;
+            --bg-dark: #090b0a;
+            --card-bg: #131715;
+            --blood-red: #ff2e3b;
+            --toxic-green: #49ff6a;
+            --text-main: #eef2ef;
+            --text-muted: #9aa39d;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: var(--bg-dark);
@@ -29,9 +26,11 @@
             line-height: 1.6;
             min-height: 100vh;
             overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.15) 0%, transparent 40%);
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 46, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(73, 255, 106, 0.12) 0%, transparent 42%);
         }
 
         nav {
@@ -44,7 +43,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(10, 10, 18, 0.85);
+            background: rgba(9, 11, 10, 0.88);
             flex-wrap: wrap;
             gap: 1rem;
         }
@@ -56,30 +55,37 @@
             text-decoration: none;
         }
 
-        .nav-logo {
-            height: 46px;
-            width: auto;
+        .nav-logo-placeholder {
+            height: 44px;
+            padding: 0 0.9rem;
             border-radius: 8px;
-            background: #ffffff;
-            padding: 4px 10px;
-            object-fit: contain;
+            border: 1px dashed rgba(73, 255, 106, 0.45);
+            background: rgba(73, 255, 106, 0.06);
+            color: var(--toxic-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
         }
 
         .nav-badge {
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: var(--neon-cyan);
-            border: 1px solid var(--neon-cyan);
+            color: var(--toxic-green);
+            border: 1px solid var(--toxic-green);
             padding: 0.3rem 0.75rem;
             border-radius: 999px;
-            background: rgba(0, 240, 255, 0.08);
+            background: rgba(73, 255, 106, 0.08);
         }
 
         .nav-menu {
             display: flex;
             align-items: center;
             gap: 0.6rem;
+            flex-wrap: wrap;
         }
 
         .nav-btn {
@@ -97,21 +103,23 @@
         }
 
         .nav-btn:hover {
-            border-color: var(--neon-cyan);
-            color: var(--neon-cyan);
+            border-color: var(--toxic-green);
+            color: var(--toxic-green);
         }
 
         .nav-btn.active {
-            background: linear-gradient(90deg, var(--neon-pink), #c41d67);
-            border-color: var(--neon-pink);
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            border-color: var(--blood-red);
             color: #ffffff;
-            box-shadow: 0 0 15px rgba(255, 42, 133, 0.35);
+            box-shadow: 0 0 15px rgba(255, 46, 59, 0.35);
         }
 
         main {
             max-width: 900px;
+            width: 100%;
             margin: 0 auto;
             padding: 3.5rem 1.5rem;
+            flex: 1;
         }
 
         .hero {
@@ -124,7 +132,7 @@
             font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
             letter-spacing: 2px;
-            color: var(--neon-pink);
+            color: var(--blood-red);
             text-transform: uppercase;
             margin-bottom: 0.5rem;
         }
@@ -150,7 +158,7 @@
             border-radius: 20px;
             padding: 2.25rem;
             position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
             margin-bottom: 1.75rem;
         }
 
@@ -161,7 +169,7 @@
             left: 2rem;
             right: 2rem;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-cyan), transparent);
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--toxic-green), transparent);
         }
 
         .card h2 {
@@ -169,7 +177,7 @@
             font-size: 1.25rem;
             letter-spacing: 1.5px;
             margin-bottom: 1.15rem;
-            color: var(--neon-cyan);
+            color: var(--toxic-green);
             text-transform: uppercase;
         }
 
@@ -181,8 +189,8 @@
         }
 
         .event-item {
-            background: rgba(0, 240, 255, 0.05);
-            border: 1px solid rgba(0, 240, 255, 0.22);
+            background: rgba(73, 255, 106, 0.05);
+            border: 1px solid rgba(73, 255, 106, 0.24);
             border-radius: 16px;
             padding: 1.5rem;
             text-align: center;
@@ -190,15 +198,15 @@
 
         .event-item h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            color: var(--neon-cyan);
+            font-size: 1.05rem;
+            color: var(--toxic-green);
             letter-spacing: 1px;
         }
 
         .suggest-box {
             text-align: center;
-            background: rgba(255, 42, 133, 0.08);
-            border: 1px solid rgba(255, 42, 133, 0.3);
+            background: rgba(255, 46, 59, 0.1);
+            border: 1px solid rgba(255, 46, 59, 0.35);
             border-radius: 14px;
             padding: 1.25rem;
             color: var(--text-main);
@@ -219,34 +227,36 @@
 
     <nav>
         <a href="index.html" class="nav-left">
-            <img src="IMG_1391.png" alt="Miami Roleplay Logo" class="nav-logo">
-            <div class="nav-badge">Brookhaven RP</div>
+            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <div class="nav-badge">The Afflicted RP</div>
         </a>
         <div class="nav-menu">
             <a href="index.html" class="nav-btn">Home</a>
             <a href="roles.html" class="nav-btn">Roles</a>
             <a href="events.html" class="nav-btn active">Events</a>
+            <a href="locations.html" class="nav-btn">Locations</a>
+            <a href="copyright.html" class="nav-btn">Copyright</a>
         </div>
     </nav>
 
     <main>
         <section class="hero">
-            <div class="role-tag">Miami Roleplay</div>
+            <div class="role-tag">The Afflicted RP</div>
             <h1>Events</h1>
-            <p class="subtitle">Here are the events we host in Miami Roleplay!</p>
+            <p class="subtitle">Special scenarios and operations hosted during sessions.</p>
         </section>
 
         <section class="card">
             <h2>Server Events</h2>
             <div class="events-grid">
                 <div class="event-item">
-                    <h3>Band concert</h3>
+                    <h3>Horde Breach</h3>
                 </div>
                 <div class="event-item">
-                    <h3>Mayor Speech</h3>
+                    <h3>Raider Supply Raid</h3>
                 </div>
                 <div class="event-item">
-                    <h3>Mafia Raid</h3>
+                    <h3>Extraction Run</h3>
                 </div>
             </div>
             <div class="suggest-box">
@@ -256,7 +266,7 @@
     </main>
 
     <footer>
-        &copy; 2026 Miami Roleplay &bull; Owner: Fooldudly
+        &copy; 2026 The Afflicted RP &bull; Owner: Lil_CubensisSG
     </footer>
 
 </body>
